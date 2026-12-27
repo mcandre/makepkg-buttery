@@ -1,6 +1,6 @@
 # Maintainer: Andrew Pennebaker <n4jm4@pm.me>
 pkgname='buttery'
-pkgver=''
+pkgver='0.0.0-git'
 pkgrel='1'
 pkgdesc='gif video editor'
 arch=(
