@@ -22,12 +22,12 @@ pkgver() {
 }
 
 prepare() {
-    cd "${pkgname}-${pkgver}"
+    cd "$pkgname"
     mkdir -p build
 }
 
 build() {
-    cd "${pkgname}-${pkgver}"
+    cd "$pkgname"
     export CGO_CPPFLAGS="${CPPFLAGS}"
     export CGO_CFLAGS="${CFLAGS}"
     export CGO_CXXFLAGS="${CXXFLAGS}"
@@ -38,8 +38,8 @@ build() {
 }
 
 package() {
-    cd "${pkgname}-${pkgver}"
+    cd "$pkgname"
     install -Dm755 "build/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
     install -Dm644 "./man/man1/${pkgname}.1" "${pkgdir}/usr/share/man/man1/${pkgname}.1"
-    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 LICENSE.md "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
